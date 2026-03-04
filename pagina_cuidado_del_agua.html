@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuidado del Agua</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #f4fbff;
+            color: #0a3d62;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            background: linear-gradient(to right, #0077b6, #00b4d8);
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+            animation: fadeDown 1.2s ease;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.8rem;
+        }
+
+        nav {
+            background: white;
+            position: sticky;
+            top: 0;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            z-index: 1000;
+        }
+
+        nav a {
+            margin: 0 1rem;
+            text-decoration: none;
+            color: #0077b6;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #00b4d8;
+        }
+
+        section {
+            padding: 4rem 2rem;
+            max-width: 1100px;
+            margin: auto;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .intro-text {
+            text-align: center;
+            max-width: 850px;
+            margin: 0 auto 3rem auto;
+            font-size: 1.1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            transition: transform 0.6s ease;
+        }
+
+        .card:hover img {
+            transform: scale(1.05);
+        }
+
+        ul {
+            text-align: left;
+            padding-left: 1.2rem;
+        }
+
+        footer {
+            background-color: #0077b6;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-40px);} 
+            to { opacity: 1; transform: translateY(0);} 
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Cuidemos el Agua</h1>
+    <p>Pequeñas acciones generan grandes cambios para nuestro planeta.</p>
+</header>
+
+<nav>
+    <a href="#introduccion">Introducción</a>
+    <a href="#consejos">Consejos</a>
+    <a href="#impacto">Impacto</a>
+    <a href="#creditos">Créditos</a>
+</nav>
+
+<section id="introduccion">
+    <h2>Introducción</h2>
+    <p class="intro-text">
+        El agua cubre más del 70% de la superficie del planeta, pero solo un pequeño porcentaje 
+        es agua dulce disponible para el consumo humano. Cuidarla es una responsabilidad de todos.
+    </p>
+</section>
+
+<section id="consejos">
+    <h2>Consejos Prácticos</h2>
+    <div class="grid">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952" alt="Cerrar grifo">
+            <ul>
+                <li>Cierra el grifo mientras te cepillas los dientes.</li>
+                <li>Repara fugas.</li>
+                <li>Instala dispositivos ahorradores.</li>
+            </ul>
+        </div>
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6" alt="Plantas">
+            <ul>
+                <li>Riega en horarios adecuados.</li>
+                <li>Recolecta agua de lluvia.</li>
+                <li>Usa riego por goteo.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section id="impacto">
+    <h2>Impacto Ambiental</h2>
+    <p class="intro-text">
+        El desperdicio de agua afecta ecosistemas, biodiversidad y la disponibilidad futura 
+        de este recurso vital para la humanidad.
+    </p>
+</section>
+
+<section id="creditos">
+    <h2>Créditos</h2>
+    <p style="text-align:center; font-weight:600;">Carlos Iván Bernal García</p>
+    <p style="text-align:center; font-weight:600;">Ricardo García Peña</p>
+</section>
+
+<footer>
+    <p>&copy; 2026 - Proyecto de Conciencia Ambiental</p>
+</footer>
+
+<script>
+    const sections = document.querySelectorAll("section");
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting){
+                entry.target.classList.add("visible");
+            }
+        });
+    }, { threshold: 0.2 });
+
+    sections.forEach(section => {
+        observer.observe(section);
+    });
+</script>
+
+</body>
+</html>
